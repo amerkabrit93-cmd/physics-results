@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9A — Exit Ticket Results | Masar Private School</title>
+  <style>
+    /* --- Reset & Design Tokens (100% Offline, No External Dependencies) --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple-dark: #4A148C;
+      --purple-main: #6A1B9A;
+      --purple-light: #9C27B0;
+      --purple-soft: #F3E5F5;
+      --purple-border: #E1BEE7;
+
+      --green-dark: #1B8A5A;
+      --green-main: #2E7D32;
+      --green-bright: #43A047;
+      --green-soft: #E8F5E9;
+      --green-border: #C8E6C9;
+
+      --bg-page: #F6F4FA;
+      --bg-card: #FFFFFF;
+      --text-main: #1E1B2E;
+      --text-muted: #5F5B70;
+      --shadow-sm: 0 4px 14px rgba(74, 20, 140, 0.06);
+      --shadow-md: 0 10px 28px rgba(74, 20, 140, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(106, 27, 154, 0.08), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(27, 138, 90, 0.09), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.45;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* --- 1. Header --- */
+    .header-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--purple-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main) 60%, var(--green-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(74, 20, 140, 0.22);
+      flex-shrink: 0;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      color: var(--purple-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .pill-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .header-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* --- Controls --- */
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      background: var(--purple-soft);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--purple-border);
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--purple-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(106, 27, 154, 0.08);
+    }
+
+    .toggle-btn.active {
+      background: var(--purple-main);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(74, 20, 140, 0.25);
+    }
+
+    .replay-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(27, 138, 90, 0.24);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .replay-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* --- 2. KPI Summary Grid --- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(74, 20, 140, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+    }
+
+    .kpi-card.purple::before {
+      background: linear-gradient(180deg, var(--purple-dark), var(--purple-main));
+    }
+
+    .kpi-card.green::before {
+      background: linear-gradient(180deg, var(--green-dark), var(--green-bright));
+    }
+
+    .kpi-card.featured {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 55%, var(--green-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      border: none;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-main);
+    }
+
+    .kpi-card.green .kpi-label {
+      color: var(--green-dark);
+    }
+
+    .kpi-card.featured .kpi-label {
+      color: #E1BEE7;
+    }
+
+    .kpi-value {
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      color: var(--purple-dark);
+      line-height: 1.1;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card.green .kpi-value {
+      color: var(--green-main);
+    }
+
+    .kpi-card.featured .kpi-value {
+      color: #FFFFFF;
+    }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .kpi-card.featured .kpi-note {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .kpi-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--purple-soft);
+      color: var(--purple-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-card.green .kpi-icon-box {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .kpi-card.featured .kpi-icon-box {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    /* --- 3. Main Visualization Card --- */
+    .viz-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--purple-border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .viz-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .viz-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-bar {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--green-bright), var(--purple-main));
+    }
+
+    .swatch-line {
+      width: 18px;
+      height: 0;
+      border-top: 2px dashed var(--green-dark);
+    }
+
+    /* --- Bar Chart View --- */
+    .chart-view {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      padding: 36px 8px 54px 48px;
+      user-select: none;
+    }
+
+    .y-axis-layer {
+      position: absolute;
+      top: 36px;
+      bottom: 54px;
+      left: 0;
+      right: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .y-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .y-label {
+      width: 40px;
+      text-align: right;
+      padding-right: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #88829C;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .y-label.target {
+      color: var(--green-dark);
+    }
+
+    .grid-line {
+      flex: 1;
+      border-top: 1px dashed rgba(74, 20, 140, 0.14);
+    }
+
+    .grid-line.target {
+      border-top: 2px dashed rgba(27, 138, 90, 0.55);
+    }
+
+    .grid-line.base {
+      border-top: 1.5px solid #D1CBD9;
+    }
+
+    .bars-layer {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 14px;
+    }
+
+    .bar-col {
+      flex: 1;
+      max-width: 112px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .bar-fill {
+      width: 72%;
+      min-width: 34px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(0deg, var(--purple-dark) 0%, var(--purple-main) 55%, var(--green-dark) 100%);
+      box-shadow: 0 6px 14px rgba(74, 20, 140, 0.16);
+      position: relative;
+      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .bar-col:hover .bar-fill {
+      filter: brightness(1.08);
+      transform: scaleX(1.05);
+    }
+
+    .bar-percent-label {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Tooltip */
+    .bar-tooltip {
+      position: absolute;
+      bottom: calc(100% + 14px);
+      left: 50%;
+      transform: translate(-50%, 6px);
+      background: var(--purple-dark);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(30, 27, 46, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+    }
+
+    .bar-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border: 6px solid transparent;
+      border-top-color: var(--purple-dark);
+    }
+
+    .bar-col:hover .bar-tooltip,
+    .bar-col:focus-within .bar-tooltip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .tt-title {
+      font-size: 0.72rem;
+      color: #E1BEE7;
+      font-weight: 600;
+    }
+
+    .tt-score {
+      font-size: 0.9rem;
+      color: #A5D6A7;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .x-axis-info {
+      position: absolute;
+      bottom: -48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .x-q {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .x-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: var(--purple-main);
+      border: 1px solid var(--purple-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* --- Checkpoint Timeline Cards View --- */
+    .checkpoint-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checkpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .checkpoint-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .checkpoint-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cp-card {
+      background: #FAF8FD;
+      border: 1px solid var(--purple-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cp-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--purple-main);
+    }
+
+    .cp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cp-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .cp-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-main);
+      border: 1px solid var(--purple-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cp-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .cp-score {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cp-phase {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .cp-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #EAE3F2;
+      overflow: hidden;
+    }
+
+    .cp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-main), var(--green-dark));
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* --- Marathon Track Footer --- */
+    .track-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    .track-bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      overflow: hidden;
+      border: 1px solid var(--purple-border);
+    }
+
+    .track-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-main), var(--green-dark));
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-finish {
+      color: var(--green-dark);
+    }
+
+    /* Utility for toggling views */
+    .hidden {
+      display: none !important;
+    }
+    .flex-show {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 1. Header Card -->
+    <header class="header-card">
+      <div class="header-brand">
+        <div class="badge-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+            <rect x="6" y="5" width="2.5" height="2.5" fill="currentColor" stroke="none"></rect>
+            <rect x="11" y="5" width="2.5" height="2.5" fill="currentColor" stroke="none"></rect>
+            <rect x="8.5" y="7.5" width="2.5" height="2.5" fill="currentColor" stroke="none"></rect>
+            <rect x="13.5" y="7.5" width="2.5" height="2.5" fill="currentColor" stroke="none"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="header-title-row">
+            <h1>Grade 9A — Exit Ticket Results</h1>
+            <span class="pill-badge">Marathon Summary</span>
+          </div>
+          <p class="header-subtitle">Masar Private School • Timed 6-Question Physics Checkpoint</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="segmented-toggle" role="tablist" aria-label="View Switcher">
+          <button id="btnAllQuestions" class="toggle-btn active" role="tab" aria-selected="true">All Questions</button>
+          <button id="btnCheckpointView" class="toggle-btn" role="tab" aria-selected="false">Checkpoint View</button>
+        </div>
+        <button id="btnReplay" class="replay-btn" title="Reset and replay animations">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Replay Results
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Top KPI Cards (Real target values rendered immediately in HTML) -->
+    <section class="kpi-grid" aria-label="Key Performance Percentages">
+      <div class="kpi-card purple">
+        <div>
+          <p class="kpi-label">Overall Accuracy</p>
+          <p class="kpi-value"><span id="kpiAccuracy" data-target="83">83</span>%</p>
+          <p class="kpi-note">Class mastery average</p>
+        </div>
+        <div class="kpi-icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 8v4l3 3"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card green">
+        <div>
+          <p class="kpi-label">Questions Above 75%</p>
+          <p class="kpi-value"><span id="kpiAbove" data-target="100">100</span>%</p>
+          <p class="kpi-note">All checkpoints met target</p>
+        </div>
+        <div class="kpi-icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card featured">
+        <div>
+          <p class="kpi-label">Completion Rate</p>
+          <p class="kpi-value"><span id="kpiCompletion" data-target="92">92</span>%</p>
+          <p class="kpi-note">Submitted within marathon time</p>
+        </div>
+        <div class="kpi-icon-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Visualization Card -->
+    <section class="viz-card">
+      <div class="viz-header">
+        <div>
+          <h2 id="vizTitle" class="viz-title">Correct Response Percentage by Question</h2>
+          <p id="vizDesc" class="viz-desc">Hover over any bar to view its checkpoint timer and percentage correct.</p>
+        </div>
+        <div class="legend" id="chartLegend">
+          <span class="legend-item"><span class="swatch-bar"></span> % Correct</span>
+          <span class="legend-item"><span class="swatch-line"></span> 75% Benchmark</span>
+        </div>
+      </div>
+
+      <!-- View A: All Questions Bar Chart (Pre-rendered with exact heights so never blank/0%) -->
+      <div id="allQuestionsView" class="chart-view">
+        <div class="y-axis-layer" aria-hidden="true">
+          <div class="y-row"><span class="y-label">100%</span><div class="grid-line"></div></div>
+          <div class="y-row"><span class="y-label target">75%</span><div class="grid-line target"></div></div>
+          <div class="y-row"><span class="y-label">50%</span><div class="grid-line"></div></div>
+          <div class="y-row"><span class="y-label">25%</span><div class="grid-line"></div></div>
+          <div class="y-row"><span class="y-label">0%</span><div class="grid-line base"></div></div>
+        </div>
+
+        <div class="bars-layer" id="barsLayer">
+          <!-- Bars rendered directly in HTML so values are immediately visible even before JS runs -->
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q1 • Checkpoint 00:30</div><div class="tt-score">88% Correct</div></div>
+            <div class="bar-fill" data-target="88" style="height: 88%;">
+              <span class="bar-percent-label">88%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q1</span><span class="x-time">00:30</span></div>
+          </div>
+
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q2 • Checkpoint 00:30</div><div class="tt-score">85% Correct</div></div>
+            <div class="bar-fill" data-target="85" style="height: 85%;">
+              <span class="bar-percent-label">85%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q2</span><span class="x-time">00:30</span></div>
+          </div>
+
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q3 • Checkpoint 01:15</div><div class="tt-score">81% Correct</div></div>
+            <div class="bar-fill" data-target="81" style="height: 81%;">
+              <span class="bar-percent-label">81%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q3</span><span class="x-time">01:15</span></div>
+          </div>
+
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q4 • Checkpoint 01:15</div><div class="tt-score">79% Correct</div></div>
+            <div class="bar-fill" data-target="79" style="height: 79%;">
+              <span class="bar-percent-label">79%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q4</span><span class="x-time">01:15</span></div>
+          </div>
+
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q5 • Checkpoint 01:30</div><div class="tt-score">84% Correct</div></div>
+            <div class="bar-fill" data-target="84" style="height: 84%;">
+              <span class="bar-percent-label">84%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q5</span><span class="x-time">01:30</span></div>
+          </div>
+
+          <div class="bar-col" tabindex="0">
+            <div class="bar-tooltip"><div class="tt-title">Q6 • Checkpoint 01:30</div><div class="tt-score">80% Correct</div></div>
+            <div class="bar-fill" data-target="80" style="height: 80%;">
+              <span class="bar-percent-label">80%</span>
+            </div>
+            <div class="x-axis-info"><span class="x-q">Q6</span><span class="x-time">01:30</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View B: Checkpoint Timeline Cards View -->
+      <div id="checkpointView" class="checkpoint-view hidden">
+        <div class="checkpoint-grid">
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 1</span><span class="cp-time">00:30</span></div>
+            <div class="cp-score-row"><span class="cp-score">88%</span><span class="cp-phase">Sprint Start</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="88" style="width: 88%;"></div></div>
+          </div>
+
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 2</span><span class="cp-time">00:30</span></div>
+            <div class="cp-score-row"><span class="cp-score">85%</span><span class="cp-phase">Sprint Pace</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="85" style="width: 85%;"></div></div>
+          </div>
+
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 3</span><span class="cp-time">01:15</span></div>
+            <div class="cp-score-row"><span class="cp-score">81%</span><span class="cp-phase">Mid-Marathon</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="81" style="width: 81%;"></div></div>
+          </div>
+
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 4</span><span class="cp-time">01:15</span></div>
+            <div class="cp-score-row"><span class="cp-score">79%</span><span class="cp-phase">Core Analysis</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="79" style="width: 79%;"></div></div>
+          </div>
+
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 5</span><span class="cp-time">01:30</span></div>
+            <div class="cp-score-row"><span class="cp-score">84%</span><span class="cp-phase">Deep Synthesis</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="84" style="width: 84%;"></div></div>
+          </div>
+
+          <div class="cp-card">
+            <div class="cp-top"><span class="cp-title">Question 6</span><span class="cp-time">01:30</span></div>
+            <div class="cp-score-row"><span class="cp-score">80%</span><span class="cp-phase">Final Stretch</span></div>
+            <div class="cp-bar-track"><div class="cp-bar-fill" data-target="80" style="width: 80%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marathon Track Progress Footer -->
+      <div class="track-footer">
+        <span>Start</span>
+        <div class="track-bar">
+          <div id="trackFill" class="track-fill" data-target="92" style="width: 92%;"></div>
+        </div>
+        <span class="track-finish">Finish • 92%</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const btnAll = document.getElementById('btnAllQuestions');
+      const btnCheckpoint = document.getElementById('btnCheckpointView');
+      const btnReplay = document.getElementById('btnReplay');
+      const allView = document.getElementById('allQuestionsView');
+      const cpView = document.getElementById('checkpointView');
+      const vizTitle = document.getElementById('vizTitle');
+      const vizDesc = document.getElementById('vizDesc');
+      const chartLegend = document.getElementById('chartLegend');
+      const trackFill = document.getElementById('trackFill');
+
+      let activeAnimFrameIds = [];
+
+      // Cancel any running counter animations before replaying
+      function cancelAnimations() {
+        activeAnimFrameIds.forEach(function (id) {
+          cancelAnimationFrame(id);
+        });
+        activeAnimFrameIds = [];
+      }
+
+      // Smoothly animate numeric counters from 0 up to target
+      function animateCounter(el, target, duration) {
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) {
+            const id = requestAnimationFrame(step);
+            activeAnimFrameIds.push(id);
+          } else {
+            el.textContent = target;
+          }
+        }
+        const id = requestAnimationFrame(step);
+        activeAnimFrameIds.push(id);
+      }
+
+      // Reset and replay all visible bars, counters, and track fill
+      function replayAnimations() {
+        cancelAnimations();
+
+        // 1. KPI Counters
+        const kpiIds = ['kpiAccuracy', 'kpiAbove', 'kpiCompletion'];
+        kpiIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          el.textContent = '0';
+          animateCounter(el, target, 900);
+        });
+
+        // 2. Bar Chart Heights
+        const bars = document.querySelectorAll('.bar-fill');
+        bars.forEach(function (bar) {
+          bar.style.transition = 'none';
+          bar.style.height = '0%';
+        });
+
+        // 3. Checkpoint Card Bars
+        const cpBars = document.querySelectorAll('.cp-bar-fill');
+        cpBars.forEach(function (bar) {
+          bar.style.transition = 'none';
+          bar.style.width = '0%';
+        });
+
+        // 4. Marathon Track
+        trackFill.style.transition = 'none';
+        trackFill.style.width = '0%';
+
+        // Force layout reflow so reset takes effect cleanly
+        void document.body.offsetHeight;
+
+        // Animate smoothly to target values
+        setTimeout(function () {
+          bars.forEach(function (bar, i) {
+            bar.style.transition = 'height 0.9s cubic-bezier(0.22, 1, 0.36, 1) ' + (i * 75) + 'ms, filter 0.2s ease, transform 0.2s ease';
+            bar.style.height = bar.getAttribute('data-target') + '%';
+          });
+
+          cpBars.forEach(function (bar, i) {
+            bar.style.transition = 'width 0.9s cubic-bezier(0.22, 1, 0.36, 1) ' + (i * 75) + 'ms';
+            bar.style.width = bar.getAttribute('data-target') + '%';
+          });
+
+          trackFill.style.transition = 'width 1s cubic-bezier(0.22, 1, 0.36, 1)';
+          trackFill.style.width = trackFill.getAttribute('data-target') + '%';
+        }, 30);
+      }
+
+      // View Toggle: All Questions vs Checkpoint View
+      btnAll.addEventListener('click', function () {
+        btnAll.classList.add('active');
+        btnAll.setAttribute('aria-selected', 'true');
+        btnCheckpoint.classList.remove('active');
+        btnCheckpoint.setAttribute('aria-selected', 'false');
+
+        allView.classList.remove('hidden');
+        cpView.classList.add('hidden');
+        cpView.classList.remove('flex-show');
+        chartLegend.classList.remove('hidden');
+
+        vizTitle.textContent = 'Correct Response Percentage by Question';
+        vizDesc.textContent = 'Hover over any bar to view its checkpoint timer and percentage correct.';
+        replayAnimations();
+      });
+
+      btnCheckpoint.addEventListener('click', function () {
+        btnCheckpoint.classList.add('active');
+        btnCheckpoint.setAttribute('aria-selected', 'true');
+        btnAll.classList.remove('active');
+        btnAll.setAttribute('aria-selected', 'false');
+
+        allView.classList.add('hidden');
+        cpView.classList.remove('hidden');
+        cpView.classList.add('flex-show');
+        chartLegend.classList.add('hidden');
+
+        vizTitle.textContent = 'Marathon Checkpoint Timeline Cards';
+        vizDesc.textContent = 'Individual question performance paired with timed checkpoint goals.';
+        replayAnimations();
+      });
+
+      // Replay Button
+      btnReplay.addEventListener('click', replayAnimations);
+
+      // Run initial smooth animation from 0 up to exact targets on load
+      replayAnimations();
+    });
+  </script>
+</body>
+</html>
